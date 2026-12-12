@@ -2,22 +2,63 @@
 
 Recovers complex-valued signals from measurements that contain only magnitudes, as in coherent diffraction imaging, optics, crystallography and microscopy.
 
-**Status:** placeholder release. It reserves the name and contains no code yet.
+A detector records the intensity `|Ax|²` of a wave and loses its phase. Given the linear operator `A` and some knowledge about `x`, these algorithms find `x` again.
 
-## Planned scope
+```rust
+use num_complex::Complex;
+use phase_retrieval::{Fourier2, InvalidMeasurement, Magnitudes, error_reduction, hybrid_input_output};
 
-- Gerchberg-Saxton for magnitudes known in two planes
-- Error reduction and hybrid input-output (HIO) with a support constraint
-- Wirtinger Flow with spectral initialization for general linear measurements
-- Error metrics that ignore the ambiguities of the problem: global phase, translation, conjugate flip
+/// Finds an image of `nx` × `ny` samples from the intensity of its Fourier transform.
+fn reconstruct(
+    nx: usize,
+    ny: usize,
+    intensities: &[f64],
+    support: &[bool],
+    random_start: Vec<Complex<f64>>,
+) -> Result<Vec<Complex<f64>>, InvalidMeasurement> {
+    let camera = Fourier2::new(nx, ny);
+    let measured = Magnitudes::from_intensities(intensities)?;
+    let mut estimate = random_start;
 
-## Later
+    for _ in 0..200 {
+        hybrid_input_output(&camera, &measured, support, &mut estimate, 0.9, 20);
+        error_reduction(&camera, &measured, support, &mut estimate, 1);
+    }
 
-- Relaxed averaged alternating reflections (RAAR)
-- Truncated and amplitude-based flows
-- Fourier ptychography
+    Ok(estimate)
+}
+```
 
-No neural networks and no model weights: results follow from an explicit measurement model.
+## Algorithms
+
+| Algorithm | Needs | Operator |
+|---|---|---|
+| Gerchberg-Saxton | magnitudes of `x` and of `Ax` | isometry |
+| Error reduction | magnitudes of `Ax`, the support of `x` | isometry |
+| Hybrid input-output (HIO) | magnitudes of `Ax`, the support of `x` | isometry |
+
+`Fourier2` is a unitary two-dimensional Fourier transform. Any other measurement plugs in through the `Operator` trait, or as two closures with `FnOperator`: for example wave propagation over a distance, or Fourier transforms behind several masks.
+
+Magnitudes never determine the global phase. Fourier magnitudes also stay the same when the signal is shifted, or mirrored and conjugated. `distance` and `distance_up_to_symmetry` compare results with a known signal and ignore these ambiguities.
+
+## Tests
+
+All tests use simulated data without noise and with known ground truth:
+
+- HIO with error reduction recovers random complex objects from Fourier magnitudes and a triangular support.
+- The same algorithms recover an object from one simulated Fresnel diffraction pattern.
+
+Behaviour with noisy data is not tested yet.
+
+## References
+
+- R. W. Gerchberg and W. O. Saxton, "A practical algorithm for the determination of phase from image and diffraction plane pictures", Optik 35, 1972
+- J. R. Fienup, "Phase retrieval algorithms: a comparison", 1982, [doi:10.1364/AO.21.002758](https://doi.org/10.1364/AO.21.002758)
+- S. Marchesini, "A unified evaluation of iterative projection algorithms for phase retrieval", 2007, [doi:10.1063/1.2403783](https://doi.org/10.1063/1.2403783)
+
+## Patents
+
+`PATENTS.md` documents the patent screening of every method and what is excluded because of it.
 
 ## License
 
