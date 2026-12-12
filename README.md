@@ -38,7 +38,6 @@ Use this crate if your detector records only intensities, but you need the phase
 - **Coherent diffraction imaging:** recover an isolated object from its far-field diffraction pattern, as with X-rays, electrons or lasers, where no lens is available.
 - **Transparent samples:** measure the phase delay of cells, glass or other clear objects from two pictures at different distances.
 - **Beam and wavefront analysis:** find the wavefront of a laser beam from two pictures at different distances, without a wavefront sensor. A beam and its focus are a harder pair: in our simulations the search often got stuck.
-- **Hologram design:** compute the phase pattern that turns a given beam into a wanted image. Gerchberg-Saxton was made for such pairs of intensities.
 - **Research and teaching:** compare algorithms on your own measurement model through the `Operator` trait, or watch them converge in the viewer.
 
 You need coherent light and some knowledge about the object: its outline, or a second intensity picture. Behaviour with noisy data is not tested yet, so check the results on simulations of your setup first. Ptychography and other methods that combine many overlapping pictures are not included.
@@ -55,8 +54,6 @@ Run them in a clone of the [repository](https://github.com/sunsided/phase-retrie
 | `recover_object` | `two_planes` |
 |---|---|
 | ![Output of recover_object](https://raw.githubusercontent.com/sunsided/phase-retrieval/main/docs/recover_object.png) | ![Output of two_planes](https://raw.githubusercontent.com/sunsided/phase-retrieval/main/docs/two_planes.png) |
-
-The examples and tests need a clone of [wave-optics](https://github.com/sunsided/wave-optics) next to this one.
 
 ## Viewer
 

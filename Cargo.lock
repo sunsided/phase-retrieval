@@ -87,6 +87,8 @@ dependencies = [
 [[package]]
 name = "wave-optics"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6ffb31a4ab91dc91fe81c6dfbc72fe708b267bb04b9660959cd3d699bc16d44a"
 dependencies = [
  "num-complex",
  "num-traits",

@@ -7,6 +7,7 @@ rust-version = "1.85"
 authors = ["Markus Mayer <widemeadows@gmail.com>"]
 exclude = [".github", "docs", "Taskfile.dist.yaml", "_typos.toml", "clippy.toml", "deny.toml", "rustfmt.toml"]
 license = "EUPL-1.2 OR MIT OR Apache-2.0"
+repository = "https://github.com/sunsided/phase-retrieval"
 readme = "README.md"
 keywords = ["phase-retrieval", "optics", "diffraction", "inverse-problems", "imaging"]
 categories = ["science", "mathematics", "algorithms"]
@@ -17,8 +18,7 @@ num-traits = "0.2"
 rustfft = "6.4"
 
 [dev-dependencies]
-# Path only: cargo drops it from the published manifest.
-wave-optics = { path = "../wave-optics" }
+wave-optics = "0.1"
 
 [lints.rust]
 missing_docs = "warn"
