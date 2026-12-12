@@ -4,6 +4,8 @@ Recovers complex-valued signals from measurements that contain only magnitudes, 
 
 A detector records the intensity `|Ax|²` of a wave and loses its phase. Given the linear operator `A` and some knowledge about `x`, these algorithms find `x` again.
 
+![The word PHASE, recovered from the intensity of its Fourier transform](https://raw.githubusercontent.com/sunsided/phase-retrieval/main/docs/found.png)
+
 ```rust
 use num_complex::Complex;
 use phase_retrieval::{Fourier2, InvalidMeasurement, Magnitudes, error_reduction, hybrid_input_output};
@@ -28,6 +30,27 @@ fn reconstruct(
     Ok(estimate)
 }
 ```
+
+## Examples
+
+Run them in a clone of the [repository](https://github.com/sunsided/phase-retrieval), with `task run` or with `cargo run --release --example <name>`. They print to the terminal.
+
+| Example | Shows |
+|---|---|
+| `recover_object` | an object, found from the intensity of its Fourier transform |
+| `two_planes` | a transparent object, made visible with two pictures, and how to plug in another library as the operator |
+
+The examples and tests need a clone of [wave-optics](https://github.com/sunsided/wave-optics) next to this one.
+
+## Viewer
+
+`task run:viewer` opens a window that shows the algorithms at work: the recording, the current estimate and the progress. It is a separate package in `viewer/`, needs Rust 1.95 and is not part of the published crate.
+
+![A search after a few iterations](https://raw.githubusercontent.com/sunsided/phase-retrieval/main/docs/searching.png)
+
+## Choosing the support
+
+Success depends on the object. In the simulations for the viewer, a triangle with a side of 40 of 128 pixels was found from every start, one with a side of 58 pixels mostly not. Rectangular supports with Fourier magnitudes failed in all trials. Try several starts, and keep the result with the smallest `residual`.
 
 ## Algorithms
 

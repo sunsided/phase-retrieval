@@ -7,6 +7,43 @@ tasks:
       - task --list --sort=none
     silent: true
 
+  run:
+    desc: 'Run an example by name: task run -- recover_object (without a name: list them)'
+    cmds:
+      - '{{if .CLI_ARGS}}cargo run --release --example {{.CLI_ARGS}}{{else}}task --list | grep -F "run:"{{end}}'
+    silent: true
+
+  run:recover_object:
+    desc: "Example: find an object from the intensity of its Fourier transform"
+    cmds:
+      - cargo run --release --example recover_object
+
+  run:two_planes:
+    desc: "Example: make a transparent object visible with two pictures"
+    cmds:
+      - cargo run --release --example two_planes
+
+  run:viewer:
+    desc: Open the interactive viewer
+    aliases: [viewer]
+    dir: viewer
+    cmds:
+      - cargo run --release {{.CLI_ARGS}}
+
+  viewer:check:
+    desc: Format check, Clippy and tests of the viewer
+    dir: viewer
+    cmds:
+      - cargo fmt --check
+      - cargo clippy --all-targets -- -D warnings
+      - cargo test --quiet
+
+  viewer:pictures:
+    desc: Render the pictures of the README into docs/ (needs a graphics adapter)
+    dir: viewer
+    cmds:
+      - cargo test --test pictures -- --ignored
+
   test:
     desc: Run unit and integration tests, then doctests
     cmds:
@@ -79,5 +116,6 @@ tasks:
       - task: lint
       - task: doc
       - task: test
+      - task: viewer:check
       - task: deny
       - task: reuse
