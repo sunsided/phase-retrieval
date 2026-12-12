@@ -2199,6 +2199,7 @@ dependencies = [
  "image",
  "num-complex",
  "phase-retrieval",
+ "wasm-bindgen-futures",
 ]
 
 [[package]]
