@@ -31,6 +31,18 @@ fn reconstruct(
 }
 ```
 
+## Who this is for
+
+Use this crate if your detector records only intensities, but you need the phase or the object behind it:
+
+- **Coherent diffraction imaging:** recover an isolated object from its far-field diffraction pattern, as with X-rays, electrons or lasers, where no lens is available.
+- **Transparent samples:** measure the phase delay of cells, glass or other clear objects from two pictures at different distances.
+- **Beam and wavefront analysis:** find the wavefront of a laser beam from two pictures at different distances, without a wavefront sensor. A beam and its focus are a harder pair: in our simulations the search often got stuck.
+- **Hologram design:** compute the phase pattern that turns a given beam into a wanted image. Gerchberg-Saxton was made for such pairs of intensities.
+- **Research and teaching:** compare algorithms on your own measurement model through the `Operator` trait, or watch them converge in the viewer.
+
+You need coherent light and some knowledge about the object: its outline, or a second intensity picture. Behaviour with noisy data is not tested yet, so check the results on simulations of your setup first. Ptychography and other methods that combine many overlapping pictures are not included.
+
 ## Examples
 
 Run them in a clone of the [repository](https://github.com/sunsided/phase-retrieval), with `task run` or with `cargo run --release --example <name>`. They print to the terminal.
@@ -40,11 +52,15 @@ Run them in a clone of the [repository](https://github.com/sunsided/phase-retrie
 | `recover_object` | an object, found from the intensity of its Fourier transform |
 | `two_planes` | a transparent object, made visible with two pictures, and how to plug in another library as the operator |
 
+| `recover_object` | `two_planes` |
+|---|---|
+| ![Output of recover_object](https://raw.githubusercontent.com/sunsided/phase-retrieval/main/docs/recover_object.png) | ![Output of two_planes](https://raw.githubusercontent.com/sunsided/phase-retrieval/main/docs/two_planes.png) |
+
 The examples and tests need a clone of [wave-optics](https://github.com/sunsided/wave-optics) next to this one.
 
 ## Viewer
 
-`task run:viewer` opens a window that shows the algorithms at work: the recording, the current estimate and the progress. It is a separate package in `viewer/`, needs Rust 1.95 and is not part of the published crate.
+**[Try it in the browser](https://sunsided.github.io/phase-retrieval/)**, or run `task run:viewer`. It opens a window that shows the algorithms at work: the recording, the current estimate and the progress. It is a separate package in `viewer/`, needs Rust 1.95 and is not part of the published crate.
 
 ![A search after a few iterations](https://raw.githubusercontent.com/sunsided/phase-retrieval/main/docs/searching.png)
 
